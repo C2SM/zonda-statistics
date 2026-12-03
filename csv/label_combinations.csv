@@ -1,6 +1,6 @@
 Labels,Count
-completed + data request,2621
-data request + failed,387
+completed + data request,2624
+data request + failed,388
 data request + invalid,235
 data request + submitted,31
 aborted + data request,25
