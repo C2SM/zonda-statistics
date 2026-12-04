@@ -1,10 +1,10 @@
 Label,Count
-data request,3381
-completed,2653
-failed,407
-invalid,241
+data request,3396
+completed,2663
+failed,410
+invalid,242
+submitted,33
 aborted,33
-submitted,32
 enhancement,22
 discussion,11
 jenkins-migration,10

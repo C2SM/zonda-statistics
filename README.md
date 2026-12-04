@@ -8,7 +8,7 @@ Raw data backing this report is stored in [csv/](csv/); each table below is gene
 [MIT](LICENSE)
 
 <!-- STATS:START -->
-> **Generated:** 2026-12-03 00:37 UTC  
+> **Generated:** 2026-12-04 00:39 UTC  
 > **Repository:** [C2SM/zonda-request](https://github.com/C2SM/zonda-request)
 
 ---
@@ -17,25 +17,25 @@ Raw data backing this report is stored in [csv/](csv/); each table below is gene
 
 | Metric | Value |
 |--------|-------|
-| Total Issues | **3453** |
-| Open Issues | 53 (1.5%) |
-| Closed Issues | 3400 (98.5%) |
+| Total Issues | **3468** |
+| Open Issues | 65 (1.9%) |
+| Closed Issues | 3403 (98.1%) |
 | Unique Contributors | 456 |
 | Distinct Labels | 18 |
-| Total Label Assignments | 6818 |
+| Total Label Assignments | 6848 |
 | First Issue | 2025-05-05 |
-| Latest Issue | 2026-12-02 |
+| Latest Issue | 2026-12-03 |
 
 ## Label Statistics
 
 | Label | Count | % of All Issues |
 |-------|------:|----------------:|
-| `data request` | 3381 | 97.9% |
-| `completed` | 2653 | 76.8% |
-| `failed` | 407 | 11.8% |
-| `invalid` | 241 | 7.0% |
+| `data request` | 3396 | 97.9% |
+| `completed` | 2663 | 76.8% |
+| `failed` | 410 | 11.8% |
+| `invalid` | 242 | 7.0% |
+| `submitted` | 33 | 1.0% |
 | `aborted` | 33 | 1.0% |
-| `submitted` | 32 | 0.9% |
 | `enhancement` | 22 | 0.6% |
 | `discussion` | 11 | 0.3% |
 | `jenkins-migration` | 10 | 0.3% |
@@ -49,18 +49,18 @@ Raw data backing this report is stored in [csv/](csv/); each table below is gene
 | `v2.2` | 1 | 0.0% |
 | `documentation` | 1 | 0.0% |
 
-> **26** issues (0.8%) carry no label.
+> **26** issues (0.7%) carry no label.
 
 ## Issue States
 
 | State | Count | Percentage |
 |-------|------:|-----------:|
-| Closed | 3400 | 98.5% |
-| Open | 53 | 1.5% |
+| Closed | 3403 | 98.1% |
+| Open | 65 | 1.9% |
 
 ## Issue Resolution Time
 
-Based on **3400** closed issues.
+Based on **3403** closed issues.
 
 | Metric | Days |
 |--------|-----:|
@@ -71,18 +71,18 @@ Based on **3400** closed issues.
 
 | SLA Bucket | Count | % of Closed |
 |------------|------:|------------:|
-| Closed within 1 day | 365 | 10.7% |
-| Closed within 7 days | 3035 | 89.3% |
-| Closed within 30 days | 3377 | 99.3% |
+| Closed within 1 day | 367 | 10.8% |
+| Closed within 7 days | 3037 | 89.2% |
+| Closed within 30 days | 3379 | 99.3% |
 
 ## Top Contributors (by Issues Opened)
 
 | Rank | User | Issues | % of Total |
 |-----:|------|-------:|-----------:|
-| 1 | [stelliom](https://github.com/stelliom) | 164 | 4.7% |
-| 2 | [janisklamt](https://github.com/janisklamt) | 95 | 2.8% |
-| 3 | [ChristianSteger](https://github.com/ChristianSteger) | 78 | 2.3% |
-| 4 | [mjaehn](https://github.com/mjaehn) | 66 | 1.9% |
+| 1 | [stelliom](https://github.com/stelliom) | 167 | 4.8% |
+| 2 | [janisklamt](https://github.com/janisklamt) | 95 | 2.7% |
+| 3 | [ChristianSteger](https://github.com/ChristianSteger) | 78 | 2.2% |
+| 4 | [mjaehn](https://github.com/mjaehn) | 67 | 1.9% |
 | 5 | [Ye-ChanJeong](https://github.com/Ye-ChanJeong) | 59 | 1.7% |
 | 6 | [jvicenciov](https://github.com/jvicenciov) | 56 | 1.6% |
 | 7 | [AngeloCampanaleCMCC](https://github.com/AngeloCampanaleCMCC) | 54 | 1.6% |
@@ -99,8 +99,8 @@ Based on **3400** closed issues.
 
 | Year | Count | % of Total |
 |------|------:|-----------:|
-| 2025 | 1081 | 31.3% |
-| 2026 | 2372 | 68.7% |
+| 2025 | 1081 | 31.2% |
+| 2026 | 2387 | 68.8% |
 
 ## Issues per Month
 
@@ -108,9 +108,9 @@ Based on **3400** closed issues.
 
 | Metric | Value |
 |--------|-------|
-| Average Issues / Month | 172.7 |
+| Average Issues / Month | 173.4 |
 | Peak Month | 2026-06 — 404 issues |
-| Quietest Month | 2026-12 — 7 issues |
+| Quietest Month | 2026-12 — 22 issues |
 | Months with Activity | 20 |
 
 ### Full Monthly Breakdown
@@ -136,18 +136,18 @@ Based on **3400** closed issues.
 | 2026-09 | 142 |
 | 2026-10 | 299 |
 | 2026-11 | 260 |
-| 2026-12 | 7 |
+| 2026-12 | 22 |
 
 ## Issues by Day of Week (UTC)
 
 | Day | Count | % of Total |
 |-----|------:|-----------:|
-| Monday | 525 | 15.2% |
-| Tuesday | 697 | 20.2% |
-| Wednesday | 762 | 22.1% |
-| Thursday | 607 | 17.6% |
-| Friday | 473 | 13.7% |
-| Saturday | 175 | 5.1% |
+| Monday | 525 | 15.1% |
+| Tuesday | 697 | 20.1% |
+| Wednesday | 762 | 22.0% |
+| Thursday | 622 | 17.9% |
+| Friday | 473 | 13.6% |
+| Saturday | 175 | 5.0% |
 | Sunday | 214 | 6.2% |
 
 > Most issues are opened on **Wednesday**.
@@ -166,17 +166,17 @@ Based on **3400** closed issues.
 | 07:00 | 198 |
 | 08:00 | 328 |
 | 09:00 | 338 |
-| 10:00 | 275 |
+| 10:00 | 276 |
 | 11:00 | 275 |
-| 12:00 | 297 |
-| 13:00 | 355 |
-| 14:00 | 312 |
-| 15:00 | 226 |
+| 12:00 | 298 |
+| 13:00 | 357 |
+| 14:00 | 313 |
+| 15:00 | 229 |
 | 16:00 | 136 |
-| 17:00 | 86 |
-| 18:00 | 89 |
-| 19:00 | 84 |
-| 20:00 | 76 |
+| 17:00 | 87 |
+| 18:00 | 90 |
+| 19:00 | 87 |
+| 20:00 | 78 |
 | 21:00 | 44 |
 | 22:00 | 27 |
 | 23:00 | 21 |
@@ -187,10 +187,10 @@ Based on **3400** closed issues.
 
 | Labels | Count |
 |--------|------:|
-| `completed` + `data request` | 2624 |
-| `data request` + `failed` | 388 |
-| `data request` + `invalid` | 235 |
-| `data request` + `submitted` | 31 |
+| `completed` + `data request` | 2634 |
+| `data request` + `failed` | 391 |
+| `data request` + `invalid` | 236 |
+| `data request` + `submitted` | 32 |
 | `aborted` + `data request` | 25 |
 | `completed` + `data request` + `failed` | 8 |
 | `enhancement` + `jenkins-migration` | 8 |
@@ -210,5 +210,5 @@ Based on **3400** closed issues.
 
 ---
 
-*Statistics generated by `extract_statistics.py` on 2026-12-03 00:37 UTC.*
+*Statistics generated by `extract_statistics.py` on 2026-12-04 00:39 UTC.*
 <!-- STATS:END -->
