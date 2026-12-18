@@ -59,8 +59,15 @@ CSV_TOP_LABELED   = os.path.join(CSV_DIR, "most_labeled_issues.csv")
 CSV_OPTIONS       = os.path.join(CSV_DIR, "options.csv")
 CSV_NON_DEFAULT   = os.path.join(CSV_DIR, "options_non_default.csv")
 
-# Default request values as served by the Zonda frontend.
-DEFAULTS_URL = "https://raw.githubusercontent.com/C2SM/zonda-frontend/main/src/defaults.json"
+# EXTPAR defaults, copied from src/defaults.json in the private C2SM/zonda-frontend repository.
+OPTION_DEFAULTS = {
+    "use_array_cache": False, "iaot_type": 1, "ilu_type": 1, "ialb_type": 1,
+    "isoil_type": 1, "itopo_type": 1, "it_cl_type": 1, "iera_type": 1,
+    "iemiss_type": 1, "lradtopo": False, "enable_cdnc": False, "enable_edgar": False,
+    "enable_art": False, "enable_gfasclim": False, "l_terra_urb": False,
+    "l_use_corine": False, "infill_corine": False, "radtopo_radius": 40000,
+    "nhori": 24, "ilookup_table_lu": 1, "tcorr_lapse_rate": 0.0065, "tcorr_offset": 0,
+}
 
 # Obsolete EXTPAR options that are excluded from the option usage statistics.
 IGNORED_OPTIONS = {"iahf_type", "tile_mode", "extpar_tag"}
@@ -325,11 +332,6 @@ def _option_value(value) -> str:
     if isinstance(value, float) and value.is_integer():
         value = int(value)
     return json.dumps(value)
-
-
-def fetch_option_defaults() -> Dict[str, str]:
-    extpar = _get_json(DEFAULTS_URL, {})["domain"]["extpar"]
-    return {key: _option_value(value) for key, value in extpar.items()}
 
 
 def analyze_options(issues: List[dict]) -> tuple:
@@ -805,7 +807,7 @@ def main() -> None:
     combo_counts   = analyze_label_combos(issues)
     top_labeled    = issues_with_most_labels(issues)
     options        = analyze_options(issues)
-    defaults       = fetch_option_defaults()
+    defaults       = {key: _option_value(value) for key, value in OPTION_DEFAULTS.items()}
     generated_at   = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     save_all_csvs(
