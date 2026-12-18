@@ -466,9 +466,10 @@ def save_all_csvs(
         for i in top_labeled if i.get("labels")
     ])
 
-    _write_csv(CSV_OPTIONS, ["Option", "Value", "Count", "Domains with option"], [
-        [key, value, count, sum(values.values())]
+    _write_csv(CSV_OPTIONS, ["Option", "Value", "Default", "Count", "Domains with option", "Share (%)"], [
+        [key, value, "yes" if defaults.get(key) == value else "", count, n, f"{count / n * 100:.1f}"]
         for key, values in sorted(options[0].items())
+        for n in [sum(values.values())]
         for value, count in values.most_common()
     ])
 
