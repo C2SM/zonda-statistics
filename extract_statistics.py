@@ -13,7 +13,9 @@ Optional environment variable:
 """
 
 import csv
+import json
 import os
+import re
 import sys
 import time
 from collections import Counter, defaultdict
@@ -54,6 +56,10 @@ CSV_WEEKDAY       = os.path.join(CSV_DIR, "weekday.csv")
 CSV_HOURLY        = os.path.join(CSV_DIR, "hourly.csv")
 CSV_LABEL_COMBOS  = os.path.join(CSV_DIR, "label_combinations.csv")
 CSV_TOP_LABELED   = os.path.join(CSV_DIR, "most_labeled_issues.csv")
+CSV_OPTIONS       = os.path.join(CSV_DIR, "options.csv")
+
+# Obsolete EXTPAR options that are excluded from the option usage statistics.
+IGNORED_OPTIONS = {"iahf_type", "tile_mode", "extpar_tag"}
 
 # Markers that wrap the auto-generated statistics block inside README.md.
 # Everything between these two lines is replaced on every run.
@@ -310,6 +316,32 @@ def analyze_hour(issues: List[dict]) -> Dict[int, int]:
     return dict(sorted(counts.items()))
 
 
+def analyze_options(issues: List[dict]) -> tuple:
+    """Count EXTPAR option values per domain of completed, non-testsuite requests."""
+    counts: Dict[str, Counter] = defaultdict(Counter)
+    n_requests = n_domains = 0
+    for issue in issues:
+        labels = {l["name"] for l in issue.get("labels", [])}
+        match  = re.search(r"```json\s*(.*?)```", issue.get("body") or "", re.S)
+        if "completed" not in labels or "testsuite" in labels or not match:
+            continue
+        try:
+            domains = json.loads(match.group(1)).get("domains", [])
+        except (ValueError, AttributeError):
+            continue
+        n_requests += 1
+        for domain in domains:
+            n_domains += 1
+            for key, value in (domain.get("extpar") or {}).items():
+                if key in IGNORED_OPTIONS:
+                    continue
+                # Treat 1 and 1.0 as the same value.
+                if isinstance(value, float) and value.is_integer():
+                    value = int(value)
+                counts[key][json.dumps(value)] += 1
+    return counts, n_requests, n_domains
+
+
 def issues_with_most_labels(issues: List[dict], top_n: int = 5) -> List[dict]:
     return sorted(issues, key=lambda i: len(i.get("labels", [])), reverse=True)[:top_n]
 
@@ -347,6 +379,7 @@ def save_all_csvs(
     hour_counts:    Dict[int, int],
     combo_counts:   Counter,
     top_labeled:    List[dict],
+    options:        tuple,
     generated_at:   str,
 ) -> None:
     total        = len(issues)
@@ -368,6 +401,8 @@ def save_all_csvs(
         ["First issue date", first_date],
         ["Latest issue date", last_date],
         ["Unlabeled issues", no_label],
+        ["Option requests", options[1]],
+        ["Option domains", options[2]],
     ])
 
     _write_csv(CSV_LABELS, ["Label", "Count"],
@@ -413,6 +448,12 @@ def save_all_csvs(
         [i.get("number", ""), (i.get("title") or "")[:70],
          len(i.get("labels", [])), i.get("html_url", "")]
         for i in top_labeled if i.get("labels")
+    ])
+
+    _write_csv(CSV_OPTIONS, ["Option", "Value", "Count", "Domains with option"], [
+        [key, value, count, sum(values.values())]
+        for key, values in sorted(options[0].items())
+        for value, count in values.most_common()
     ])
 
     print(f"CSV  → {CSV_DIR}/")
@@ -625,6 +666,26 @@ def generate_markdown() -> None:
             lines.append(f"| [#{row['Issue']}]({row['URL']}) | {row['Title']} | {row['Labels']} |")
         lines.append("")
 
+    # ── EXTPAR Option Usage ─────────────────────────────────────────────────
+    option_rows = _read_csv(CSV_OPTIONS)
+    if option_rows:
+        lines += [
+            "## EXTPAR Option Usage",
+            "",
+            f"Based on **{overview['Option domains']}** domains from "
+            f"**{overview['Option requests']}** completed requests (`testsuite` excluded). "
+            "Percentages refer to the domains that specify the option.",
+            "",
+            "| Option | Value | Count | % of Domains with Option |",
+            "|--------|-------|------:|-------------------------:|",
+        ]
+        for row in option_rows:
+            lines.append(
+                f"| `{row['Option']}` | `{row['Value']}` | {row['Count']} | "
+                f"{_pct(int(row['Count']), int(row['Domains with option']))} |"
+            )
+        lines.append("")
+
     # ── Footer ──────────────────────────────────────────────────────────────
     lines += [
         "---",
@@ -718,12 +779,13 @@ def main() -> None:
     hour_counts    = analyze_hour(issues)
     combo_counts   = analyze_label_combos(issues)
     top_labeled    = issues_with_most_labels(issues)
+    options        = analyze_options(issues)
     generated_at   = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     save_all_csvs(
         issues, label_counts, user_counts, monthly, yearly, states,
         resolution, weekday_counts, hour_counts, combo_counts, top_labeled,
-        generated_at,
+        options, generated_at,
     )
     generate_markdown()
 
