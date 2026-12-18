@@ -1,0 +1,23 @@
+Option,Default,Non-default share (%),Non-default domains,Domains with option
+itopo_type,1,43.7,1808,4137
+it_cl_type,1,33.6,1392,4137
+iera_type,1,15.4,636,4137
+isoil_type,1,14.4,596,4137
+lradtopo,false,9.6,396,4137
+enable_cdnc,false,7.6,314,4137
+enable_art,false,6.2,258,4133
+l_use_corine,false,6.2,243,3918
+ilu_type,1,4.4,181,4137
+infill_corine,false,4.3,90,2109
+iemiss_type,1,4.1,170,4137
+tcorr_lapse_rate,0.0065,3.6,139,3820
+tcorr_offset,0,3.6,139,3820
+l_terra_urb,false,3.3,69,2103
+enable_gfasclim,false,2.7,30,1112
+enable_edgar,false,2.4,99,4137
+nhori,24,2.4,100,4099
+use_array_cache,false,1.8,74,4137
+iaot_type,1,1.7,72,4137
+radtopo_radius,40000,1.3,52,4137
+ialb_type,1,0.0,0,4137
+ilookup_table_lu,1,0.0,1,3918
