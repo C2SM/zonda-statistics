@@ -1,14 +1,14 @@
 Label,Count
-data request,3471
-completed,2732
-failed,410
-invalid,252
+data request,3484
+completed,2733
+failed,420
+invalid,254
 aborted,33
 submitted,32
 enhancement,22
 discussion,11
+bug,10
 jenkins-migration,10
-bug,9
 testsuite,6
 frontend,4
 v2.1,3
