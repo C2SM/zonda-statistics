@@ -57,6 +57,10 @@ CSV_HOURLY        = os.path.join(CSV_DIR, "hourly.csv")
 CSV_LABEL_COMBOS  = os.path.join(CSV_DIR, "label_combinations.csv")
 CSV_TOP_LABELED   = os.path.join(CSV_DIR, "most_labeled_issues.csv")
 CSV_OPTIONS       = os.path.join(CSV_DIR, "options.csv")
+CSV_NON_DEFAULT   = os.path.join(CSV_DIR, "options_non_default.csv")
+
+# Default request values as served by the Zonda frontend.
+DEFAULTS_URL = "https://raw.githubusercontent.com/C2SM/zonda-frontend/main/src/defaults.json"
 
 # Obsolete EXTPAR options that are excluded from the option usage statistics.
 IGNORED_OPTIONS = {"iahf_type", "tile_mode", "extpar_tag"}
@@ -316,6 +320,18 @@ def analyze_hour(issues: List[dict]) -> Dict[int, int]:
     return dict(sorted(counts.items()))
 
 
+def _option_value(value) -> str:
+    # Treat 1 and 1.0 as the same value.
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return json.dumps(value)
+
+
+def fetch_option_defaults() -> Dict[str, str]:
+    extpar = _get_json(DEFAULTS_URL, {})["domain"]["extpar"]
+    return {key: _option_value(value) for key, value in extpar.items()}
+
+
 def analyze_options(issues: List[dict]) -> tuple:
     """Count EXTPAR option values per domain of completed, non-testsuite requests."""
     counts: Dict[str, Counter] = defaultdict(Counter)
@@ -335,10 +351,7 @@ def analyze_options(issues: List[dict]) -> tuple:
             for key, value in (domain.get("extpar") or {}).items():
                 if key in IGNORED_OPTIONS:
                     continue
-                # Treat 1 and 1.0 as the same value.
-                if isinstance(value, float) and value.is_integer():
-                    value = int(value)
-                counts[key][json.dumps(value)] += 1
+                counts[key][_option_value(value)] += 1
     return counts, n_requests, n_domains
 
 
@@ -380,6 +393,7 @@ def save_all_csvs(
     combo_counts:   Counter,
     top_labeled:    List[dict],
     options:        tuple,
+    defaults:       Dict[str, str],
     generated_at:   str,
 ) -> None:
     total        = len(issues)
@@ -455,6 +469,17 @@ def save_all_csvs(
         for key, values in sorted(options[0].items())
         for value, count in values.most_common()
     ])
+
+    # Wide format for charting tools; options without a frontend default are omitted.
+    non_default = []
+    for key, values in options[0].items():
+        if key in defaults:
+            n = sum(values.values())
+            changed = n - values[defaults[key]]
+            non_default.append([key, defaults[key], f"{changed / n * 100:.1f}", changed, n])
+    _write_csv(CSV_NON_DEFAULT,
+               ["Option", "Default", "Non-default share (%)", "Non-default domains", "Domains with option"],
+               sorted(non_default, key=lambda row: float(row[2]), reverse=True))
 
     print(f"CSV  → {CSV_DIR}/")
 
@@ -780,12 +805,13 @@ def main() -> None:
     combo_counts   = analyze_label_combos(issues)
     top_labeled    = issues_with_most_labels(issues)
     options        = analyze_options(issues)
+    defaults       = fetch_option_defaults()
     generated_at   = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     save_all_csvs(
         issues, label_counts, user_counts, monthly, yearly, states,
         resolution, weekday_counts, hour_counts, combo_counts, top_labeled,
-        options, generated_at,
+        options, defaults, generated_at,
     )
     generate_markdown()
 
